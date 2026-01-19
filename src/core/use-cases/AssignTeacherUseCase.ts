@@ -24,7 +24,6 @@ export class AssignTeacherUseCase implements IAssignTeacher {
 
     // 3. Lưu
     await this.classroomRepo.save(classroom);
-    
-    console.log(`👨‍🏫 Assigned teacher ${teacher.name} to class ${classroom.name}`);
+  
   }
 }

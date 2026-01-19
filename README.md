@@ -1,4 +1,35 @@
-# GrapQL_Hexagonal_Class_Project
+# GraphQL_Hexagonal_Class_Project
+
+
+ *** KHÁI NIỆM (What)
+- GRAPHQL là một ngôn ngữ truy vấn (Query Language) dùng cho API and a server-side runtime 
+ Các thành phần cốt lỗi :
+ Schema (Sơ đồ)and type :miêu tả các dữ liệu bạn cần từ api
+ Query : Lệnh để lấy dữ liệu (Get)
+ Mutation : Lệnh để thay đổi dữ liệu (POST /PUT /DELETE )
+ Resolver : Hàm logic để đi lấy dữ liệu thực tế (từ DB , từ api khác ,..)
+-Cấu trúc resolver gồm có 4 tham số  (parent ,args, context , info ):
+ + parent :Kết quả trả về từ resolver của field cha. GraphQL thực thi theo dạng top-down . Hiểu đơn giản  query User { posts { title } }, resolver User chạy trước, trả về object user, sau đó resolver posts nhận object user đó vào biến parent để đi tìm bài viết của user đó.
+ + args: Các tham số client truyền lên (ví dụ: id, filter, limit).
+ + context:  Đây là object dùng chung cho toàn bộ request.
+Nó đi qua mọi resolver mà không đổi.
+Chứa gì? Thông tin User đang đăng nhập (Auth Token đã giải mã), kết nối Database, và đặc biệt là DataLoaders (để caching).
+ + Chứa thông tin về cấu trúc query hiện tại (AST)
+
+*** LỢI ÍCH (wHY )
+
+- Sử dụng graphql giúp chống over-fetching : chỉ trả về những dữ liệu ta yêu cầu # khác rest api có thể trả hết một cục json mà ví dụ ta chỉ cần lấy 2 trường dữ liệu.
+- CHống under fetching ( gọi nhiều api để lấy thông tin ): example để lấy thông tin user và bài viết của user , REST cần phải gọ 2 3 api , còn vs graphql có thể gộp vào 1 request duy nhất.
+- Strongly Typed : Việc tạo schema như 1 bản hợp đồng giúp back end và front end có thể hiểu được kiểu dữ liệu của nhau. KHi front end request, front end có thể yêu cầu backend trả thông tin gi
+
+ *** HOW
+
+- Nó đóng vai trò là một lớp API GATEWAY 
+-- Để dùng graphql ta dùng thư viện apollo 
++ Apollo GraphQl Server
++ Apollo CLient 
+Lưu ý :
+Điểm khác biệt cùa graphQl so vs rest thay vi code trong service như rest  dung populate trong mongoose , chúng ta dùng "Chia để trị"(Graph Resolution)bằng cách định nghĩa schema , khai báo thẳng object sau đó Resolvers sẽ xử lí tất cả 
 
 
 # Domain-Driven Design (DDD)

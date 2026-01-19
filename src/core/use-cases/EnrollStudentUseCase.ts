@@ -1,4 +1,7 @@
-import { IEnrollStudent, EnrollStudentInput } from "../ports/driving/IEnrollStudent";
+import {
+  IEnrollStudent,
+  EnrollStudentInput,
+} from "../ports/driving/IEnrollStudent";
 import { IStudentRepository } from "../ports/driven/IStudentRepository";
 import { IClassroomRepository } from "../ports/driven/IClassroomRepository";
 
@@ -13,10 +16,11 @@ export class EnrollStudentUseCase implements IEnrollStudent {
 
     // 1. Lấy dữ liệu từ DB
     const student = await this.studentRepo.findById(studentId);
+    if (!student) throw new Error(`Student with ID ${studentId} not found`);
     const classroom = await this.classroomRepo.findById(classroomId);
 
-    if (!student) throw new Error(`Student with ID ${studentId} not found`);
-    if (!classroom) throw new Error(`Classroom with ID ${classroomId} not found`);
+    if (!classroom)
+      throw new Error(`Classroom with ID ${classroomId} not found`);
 
     // 2. LOGIC NGHIỆP VỤ (DOMAIN)
     // Hàm này trong Domain sẽ tự check:
@@ -29,6 +33,5 @@ export class EnrollStudentUseCase implements IEnrollStudent {
     // 3. Lưu lại (Persistence)
     // Chỉ cần lưu classroom vì danh sách ID học sinh nằm trong classroom
     await this.classroomRepo.save(classroom);
-    
   }
 }
