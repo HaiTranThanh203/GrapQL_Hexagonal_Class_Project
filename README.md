@@ -2,20 +2,24 @@
 
 
  *** KHÁI NIỆM (What)
+
 - GRAPHQL là một ngôn ngữ truy vấn (Query Language) dùng cho API and a server-side runtime 
+
  Các thành phần cốt lỗi :
  Schema (Sơ đồ)and type :miêu tả các dữ liệu bạn cần từ api
  Query : Lệnh để lấy dữ liệu (Get)
  Mutation : Lệnh để thay đổi dữ liệu (POST /PUT /DELETE )
  Resolver : Hàm logic để đi lấy dữ liệu thực tế (từ DB , từ api khác ,..)
+
 -Cấu trúc resolver gồm có 4 tham số  (parent ,args, context , info ):
- + parent :Kết quả trả về từ resolver của field cha. GraphQL thực thi theo dạng top-down . Hiểu đơn giản  query User { posts { title } }, resolver User chạy trước, trả về object user, sau đó resolver posts nhận object user đó vào biến parent để đi tìm bài viết của user đó.
- + args: Các tham số client truyền lên (ví dụ: id, filter, limit).
- + context:  Đây là object dùng chung cho toàn bộ request.
+ + parent (hoặc source ):Kết quả trả về từ resolver của field cha. GraphQL thực thi theo dạng top-down . Hiểu đơn giản  query User { posts { title } }, resolver User chạy trước, trả về object user, sau đó resolver posts nhận object user đó vào biến parent để đi tìm bài viết của user đó.
+  Nếu resolver đang xử lý một trường ở cấp độ đầu tiên (root query/mutation), parent sẽ là undefined hoặc null.
+ + args (tham số đầu vào ): Các tham số client truyền lên (ví dụ: id, filter, limit)  được định dạng trong trường .
+ + context:  Đây là object dùng chung cho toàn bộ request. Dùng để chia sẻ dữ liệu giữa các resolver
 Nó đi qua mọi resolver mà không đổi.
 Chứa gì? Thông tin User đang đăng nhập (Auth Token đã giải mã), kết nối Database, và đặc biệt là DataLoaders (để caching).
  + Chứa thông tin về cấu trúc query hiện tại (AST)
-
+ + info : chứa thông tin về truy vấn hiện tại 
 *** LỢI ÍCH (wHY )
 
 - Sử dụng graphql giúp chống over-fetching : chỉ trả về những dữ liệu ta yêu cầu # khác rest api có thể trả hết một cục json mà ví dụ ta chỉ cần lấy 2 trường dữ liệu.
@@ -30,6 +34,5 @@ Chứa gì? Thông tin User đang đăng nhập (Auth Token đã giải mã), k�
 + Apollo CLient 
 Lưu ý :
 Điểm khác biệt cùa graphQl so vs rest thay vi code trong service như rest  dung populate trong mongoose , chúng ta dùng "Chia để trị"(Graph Resolution)bằng cách định nghĩa schema , khai báo thẳng object sau đó Resolvers sẽ xử lí tất cả 
-
-
+// Data loader : không phải là domain , nó nằm ở tầng adapter Infrastructure
 # Domain-Driven Design (DDD)
