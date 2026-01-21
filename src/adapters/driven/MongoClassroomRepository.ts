@@ -1,6 +1,7 @@
-import { Classroom, ClassroomStatus } from "src/core/domain/Classroom";
-import { IClassroomRepository } from "src/core/ports/driven/IClassroomRepository";
+
+import { Classroom, ClassroomStatus } from "../../core/domain/Classroom";
 import { ClassroomModel } from "./database/schemas/ClassroomSchema";
+import { IClassroomRepository } from "../../core/ports/driven/IClassroomRepository";
 
 
 export class MongoClassroomRepository implements IClassroomRepository {
