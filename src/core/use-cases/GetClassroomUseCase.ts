@@ -1,7 +1,9 @@
-
-import { IClassroomRepository } from "../ports/driven/IClassroomRepository";
+import { PaginatedClassrooms } from './../ports/driven/IClassroomRepository';
+import {
+  IClassroomRepository,
+} from "../ports/driven/IClassroomRepository";
 import { Classroom } from "../domain/Classroom";
-import { IGetClassroom } from "../ports/driving/IGetClassroom";
+import { GetClassroomInput, IGetClassroom, PaginatedClassroomResponse } from "../ports/driving/IGetClassroom";
 
 export class GetClassroomUseCase implements IGetClassroom {
   constructor(private readonly classroomRepo: IClassroomRepository) {}
@@ -14,7 +16,17 @@ export class GetClassroomUseCase implements IGetClassroom {
   }
 
   // Lấy danh sách tất cả lớp (dùng cho trang danh sách)
-  async getAll(): Promise<Classroom[]> {
-    return await this.classroomRepo.findAll();
+  async getAll(input: GetClassroomInput): Promise<PaginatedClassroomResponse> {
+    const { page, limit } = input;
+    // Tính toán skip (Bỏ qua bao nhiêu thằng đầu)
+    // Ví dụ: Trang 1 -> skip 0. Trang 2 -> skip 10.
+    const skip = (page - 1) * limit;
+    const {data, total} = await this.classroomRepo.findAll(skip,limit);
+    return {
+      data: data,
+      totalCount: total,
+      page: page,
+      pageSize: limit
+    };
   }
 }

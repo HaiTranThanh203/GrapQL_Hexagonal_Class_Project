@@ -60,4 +60,14 @@ export class Student extends Person {
   public reactivate(): void {
       this.status = StudentStatus.WAITLISTED; 
   }
+
+  public enrollClass(): void {
+    if (this.status !== StudentStatus.WAITLISTED) {
+      throw new Error("Only WAITLISTED students can enroll in a class.");
+    }
+    this.status = StudentStatus.ACTIVE;
+  }
+  public changeWaitlisted(): void {
+    this.status = StudentStatus.WAITLISTED;
+  } 
 }

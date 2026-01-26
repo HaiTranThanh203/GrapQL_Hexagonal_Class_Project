@@ -5,9 +5,15 @@ export const classroomTypeDefs = `#graphql
     name: String!
     capacity: Int!
   }
+  type ClassroomResponse {
+  data : [Classroom]
+  totalCount: Int!
+  page : Int!
+  pageSize : Int!
+  }   
 
   extend type Query {
-    getAllClassrooms: [Classroom]
+    getAllClassrooms(page: Int = 1, pageSize: Int = 10): ClassroomResponse
     getClassroomById(id: ID!): Classroom
   }
 

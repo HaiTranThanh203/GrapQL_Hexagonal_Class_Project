@@ -32,4 +32,10 @@ export class ChangeStudentStatusUseCase implements IChangeStudentStatus {
     await this.studentRepo.save(student);
    
   }
+  async changeWaitlisted (input: ChangeStatusInput): Promise<void> {
+    const student = await this.getStudent(input.studentId);
+    student.changeWaitlisted(); // Gọi Domain
+    await this.studentRepo.save(student);
+   
+  } 
 }

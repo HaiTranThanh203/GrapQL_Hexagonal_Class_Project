@@ -29,6 +29,7 @@ export class EnrollStudentUseCase implements IEnrollStudent {
     // - Học sinh có đủ tiền (balance > 100) không?
     // - Học sinh có đang WAITLISTED không?
     classroom.enrollStudent(student);
+    student.enrollClass();
 
     // 3. Lưu lại (Persistence)
     // Chỉ cần lưu classroom vì danh sách ID học sinh nằm trong classroom

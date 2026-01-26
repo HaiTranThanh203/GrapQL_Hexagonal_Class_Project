@@ -24,6 +24,9 @@ export const studentLifecycleResolvers = {
           // Lưu ý: Trong Use Case bạn đặt tên là "activate" nhưng input Status là "ACTIVE"
           await context.useCases.changeStudentStatus.activate({ studentId });
           break;
+        case "WAITLISTED":
+          await context.useCases.changeStudentStatus.changeWaitlisted({ studentId });
+          break;  
 
         default:
           throw new Error(

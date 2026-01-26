@@ -21,6 +21,7 @@ describe("EnrollStudentUseCase", () => {
       findById: jest.fn(),
       save: jest.fn(),
       findAll: jest.fn(),
+      withdrawStudent: jest.fn(),
     };
 
     // Arrange: Initialize use case with mocked dependencies

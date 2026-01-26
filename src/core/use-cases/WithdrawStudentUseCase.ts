@@ -23,7 +23,6 @@ export class WithdrawStudentUseCase implements IWithdrawStudent {
     if (!student) throw new Error("Student not found");
     student.leaveClass();
     // 3. Lưu lại
-    await this.classroomRepo.save(classroom);
-    await this.studentRepo.save(student);
+    await this.classroomRepo.withdrawStudent(classroom, student);
   }
 }

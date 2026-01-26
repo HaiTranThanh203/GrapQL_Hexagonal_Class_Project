@@ -7,8 +7,9 @@ export const classroomResolvers = {
       // Mapping 1-1 với Use Case GetClassroom
       return await context.useCases.getClassroom.getById(id);
     },
-    getAllClassrooms: async (_: any, __: any, context: MyContext) => {
-      return await context.useCases.getClassroom.getAll();
+    getAllClassrooms: async (_: any, args: any, context: MyContext) => {
+      const { page, pageSize } = args;
+      return await context.useCases.getClassroom.getAll({ page, limit: pageSize });
     },
   },
   Mutation: {
